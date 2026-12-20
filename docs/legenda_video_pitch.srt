@@ -1,0 +1,131 @@
+1
+00:00:00,000 --> 00:00:07,005
+Projeto TRILHA CBM — Grupo Vertex Data (1TSCOR | RM 574404) | Desafio FIAP / Motiva - ViaQuatro.
+
+2
+00:00:07,005 --> 00:00:14,812
+Evolução da manutenção por calendário para Manutenção Baseada na Condição (CBM) em Máquinas de Chave (AMV).
+
+3
+00:00:14,812 --> 00:00:21,744
+Pipeline completo validado sobre 17,53 GB e 277,1 milhões de leituras reais da Linha 4-Amarela.
+
+4
+00:00:21,994 --> 00:00:28,611
+Domínio validado: PA = Ponta de Agulha | JM = Jacaré Móvel (ambos sujeitos a travamento/embreagem).
+
+5
+00:00:28,611 --> 00:00:35,830
+Operação automatizada de sinalização ferroviária: monitoramento contínuo sem intervenção manual por manobra.
+
+6
+00:00:35,830 --> 00:00:42,514
+Premissa de segurança: priorizar a mitigação de Falsos Negativos (FN), sem descarte cego de alertas.
+
+7
+00:00:42,764 --> 00:00:51,274
+ETL DuckDB + Python: 277.143.424 linhas válidas de MCH_4123 e MCH_4124 comprimidas em 329x (50,75 MB Parquet).
+
+8
+00:00:51,274 --> 00:01:00,171
+Correção crítica LPAD(ms, 3, '0'): 9,99% sem zero à esquerda corrigidos -> 0 inversões cronológicas e 0 duplicatas.
+
+9
+00:01:00,171 --> 00:01:09,068
+Integridade total: 1 linha final truncada rejeitada, PA Timestamp redundante descartada e 76 Bad: null preservados.
+
+10
+00:01:09,318 --> 00:01:19,299
+Taxa de amostragem variável (~125 Hz, 10 Hz, ~52 Hz): duração e energia exigem dt real em segundos.
+
+11
+00:01:19,299 --> 00:01:30,390
+Gaps sincronizados de até 35,49 dias antes de maio -> janela contínua baseline definida em 01/05 a 04/09/2026.
+
+12
+00:01:30,640 --> 00:01:37,504
+99.555 episódios segmentados com dt real (PA e JM separados): pico, patamar, I*dt, energia térmica I²t e choque.
+
+13
+00:01:37,504 --> 00:01:44,552
+O sistema analisa picos na partida (inrush) e na finalização/travamento, além de sujeira, lubrificação e embreagem.
+
+14
+00:01:44,552 --> 00:01:51,232
+Curva real à direita (VERMELHO por regra física): reacionamento >10 s com quase 4x a energia térmica nominal.
+
+15
+00:01:51,482 --> 00:02:01,657
+Acoplamento interno: Ponta de Agulha (PA) parte ~0,10–0,11 s antes do Jacaré Móvel (JM).
+
+16
+00:02:01,657 --> 00:02:12,410
+Par conjugado MCH_4123 <-> MCH_4124: 49.206 manobras pareadas (98,5%–99,2%), mediana +0,30 s.
+
+17
+00:02:12,660 --> 00:02:20,062
+Sem rótulos reais de OS/falha -> Camada 1 oficial 100% não supervisionada (Isolation Forest + MAD + PSI).
+
+18
+00:02:20,062 --> 00:02:27,745
+Taxa real calibrada em 2,00%/máquina; energia I²t ESTÁVEL (PSI <= 0,038) e duração/patamar em DRIFT MODERADO.
+
+19
+00:02:27,745 --> 00:02:35,076
+Foco em mitigar Falsos Negativos (FN): eventos extremos ficam destacados para análise da confiabilidade.
+
+20
+00:02:35,326 --> 00:02:43,348
+Camada 2 rotulada como SIMULADO_REGRA_FISICA: surrogate XGBoost + SHAP (split temporal Mai–Jul -> Ago–Set).
+
+21
+00:02:43,348 --> 00:02:51,219
+ROC-AUC 0,9942 mede fidelidade à fronteira física/anomalia — NÃO representa recall de falhas reais de OS.
+
+22
+00:02:51,219 --> 00:02:56,542
+Top fatores SHAP: Duração JM, Energia I²t JM, Patamar JM e Delta JM-PA.
+
+23
+00:02:56,792 --> 00:03:05,427
+SIMULAÇÃO / PROJEÇÃO DE CENÁRIO (sem labels reais de OS): ajuste noturno preventivo vs parada emergencial em pico.
+
+24
+00:03:05,427 --> 00:03:12,850
+Custos hipotéticos (R$ 18,5 mil a R$ 65 mil; fator 1,45x no pico) ilustram o ROI potencial do CBM.
+
+25
+00:03:12,850 --> 00:03:21,560
+Janela 00h–04h: hipótese de manutenção/testes de obstáculos — leitura contextual sem descarte cego (prioridade FN).
+
+26
+00:03:21,810 --> 00:03:29,783
+MVP Streamlit (app/dashboard_cbm.py): 5 abas interativas sobre os Parquets com banner de transparência permanente.
+
+27
+00:03:29,783 --> 00:03:37,406
+Filtro de contexto horário (sem descarte cego), fila de priorização CBM e aprovação Human-in-the-Loop no CCO.
+
+28
+00:03:37,406 --> 00:03:44,610
+Inspeção de curvas PA/JM, drift PSI, par conjugado, SHAP simulado e auditoria ETL/conformidade ao vivo.
+
+29
+00:03:44,860 --> 00:03:55,264
+Faixa superior (Sprint 2): ETL DuckDB, features dt real, Isolation Forest/MAD, Surrogate SHAP, MVP e DDL 3FN.
+
+30
+00:03:55,264 --> 00:04:05,764
+Faixa inferior (Sprint 3): OS reais para treino supervisionado, sensores extras/clima, Co-Piloto RAG e Oracle.
+
+31
+00:04:06,014 --> 00:04:14,133
+Auditoria automatizada: sanitize_check.py = 0 achados (código, SQL, slides e legendas) | 8/8 pytest | 0 erros ruff.
+
+32
+00:04:14,133 --> 00:04:21,898
+Ética e LGPD: apoio humano à decisão (Human-in-the-Loop), zero dados pessoais, zero termos técnicos restritos.
+
+33
+00:04:21,898 --> 00:04:28,958
+TRILHA CBM — Grupo Vertex Data (1TSCOR) | Pronto para calibração com OS reais na Sprint 3. Obrigado!

@@ -1,0 +1,247 @@
+{
+  "pipeline": "TRILHA_CBM_ANOMALY_DRIFT_AND_SHAP_SURROGATE",
+  "executed_at_iso": "2026-12-20T17:53:31",
+  "nota_etica_e_dados": "Base de deteccao de anomalias e drift e 100% nao supervisionada sobre dados reais (sem labels de OS/falha). Classificacao de severidade, surrogate XGBoost/SHAP e matriz de risco financeiro sao explicitamente rotulados como SIMULADO_REGRA_FISICA.",
+  "camada_1_nao_supervisionada_real": {
+    "janela_baseline": "2026-05-01 a 2026-09-04",
+    "features_fisicas": [
+      "pa_duracao_s",
+      "jm_duracao_s",
+      "pa_corrente_pico_a",
+      "jm_corrente_pico_a",
+      "pa_corrente_mediana_a",
+      "jm_corrente_mediana_a",
+      "pa_energia_i2t_a2s",
+      "jm_energia_i2t_a2s",
+      "pa_indice_choque",
+      "jm_indice_choque",
+      "pa_tempo_sobrecorrente_s",
+      "jm_tempo_sobrecorrente_s",
+      "defasagem_pa_jm_inicio_s",
+      "delta_patamar_jm_pa_a"
+    ],
+    "por_equipamento": {
+      "MCH_4123": {
+        "baseline_episodes_trained": 41890,
+        "total_episodes_scored": 49971,
+        "threshold_p95": -0.04391,
+        "threshold_p98_anomaly": 0.0,
+        "threshold_p995_critical": 0.06756,
+        "baseline_anomaly_rate_pct": 2.0,
+        "alert_counts_baseline_simulado": {
+          "VERDE": 39795,
+          "LARANJA": 1885,
+          "VERMELHO": 210
+        },
+        "mode_counts_baseline_simulado": {
+          "OPERACAO_NOMINAL": 39795,
+          "SOBREESFORCO_ATRITO_PA": 1115,
+          "SOBREESFORCO_ATRITO_JM": 759,
+          "ATRASO_SINCRONISMO_PA_JM": 188,
+          "INDICIO_TRAVAMENTO_EMBREAGEM": 33
+        }
+      },
+      "MCH_4124": {
+        "baseline_episodes_trained": 41516,
+        "total_episodes_scored": 49584,
+        "threshold_p95": -0.04068,
+        "threshold_p98_anomaly": 0.0,
+        "threshold_p995_critical": 0.06495,
+        "baseline_anomaly_rate_pct": 2.0,
+        "alert_counts_baseline_simulado": {
+          "VERDE": 39440,
+          "LARANJA": 1868,
+          "VERMELHO": 208
+        },
+        "mode_counts_baseline_simulado": {
+          "OPERACAO_NOMINAL": 39440,
+          "SOBREESFORCO_ATRITO_PA": 965,
+          "SOBREESFORCO_ATRITO_JM": 913,
+          "ATRASO_SINCRONISMO_PA_JM": 175,
+          "INDICIO_TRAVAMENTO_EMBREAGEM": 23
+        }
+      }
+    },
+    "drift_psi_e_tendencia": {
+      "MCH_4123": {
+        "pa_energia_i2t_a2s": {
+          "early_may_median": 8.4669,
+          "late_aug_sep_median": 8.4748,
+          "delta_pct": 0.09,
+          "slope_per_30_days": 0.0009,
+          "psi": 0.0072,
+          "psi_status": "ESTAVEL"
+        },
+        "jm_energia_i2t_a2s": {
+          "early_may_median": 8.2067,
+          "late_aug_sep_median": 8.1885,
+          "delta_pct": -0.22,
+          "slope_per_30_days": -0.0033,
+          "psi": 0.0149,
+          "psi_status": "ESTAVEL"
+        },
+        "pa_corrente_mediana_a": {
+          "early_may_median": 1.2922,
+          "late_aug_sep_median": 1.2925,
+          "delta_pct": 0.02,
+          "slope_per_30_days": 0.0,
+          "psi": 0.0168,
+          "psi_status": "ESTAVEL"
+        },
+        "jm_corrente_mediana_a": {
+          "early_may_median": 1.2759,
+          "late_aug_sep_median": 1.2753,
+          "delta_pct": -0.05,
+          "slope_per_30_days": -0.0004,
+          "psi": 0.2255,
+          "psi_status": "DRIFT_MODERADO"
+        },
+        "pa_duracao_s": {
+          "early_may_median": 4.281,
+          "late_aug_sep_median": 4.281,
+          "delta_pct": 0.0,
+          "slope_per_30_days": -0.0037,
+          "psi": 0.1716,
+          "psi_status": "DRIFT_MODERADO"
+        },
+        "jm_duracao_s": {
+          "early_may_median": 4.372,
+          "late_aug_sep_median": 4.376,
+          "delta_pct": 0.09,
+          "slope_per_30_days": 0.0001,
+          "psi": 0.1528,
+          "psi_status": "DRIFT_MODERADO"
+        },
+        "defasagem_pa_jm_inicio_s": {
+          "early_may_median": 0.123,
+          "late_aug_sep_median": 0.104,
+          "delta_pct": -15.45,
+          "slope_per_30_days": -0.0018,
+          "psi": 0.1382,
+          "psi_status": "DRIFT_MODERADO"
+        }
+      },
+      "MCH_4124": {
+        "pa_energia_i2t_a2s": {
+          "early_may_median": 8.2615,
+          "late_aug_sep_median": 8.2773,
+          "delta_pct": 0.19,
+          "slope_per_30_days": 0.0053,
+          "psi": 0.0197,
+          "psi_status": "ESTAVEL"
+        },
+        "jm_energia_i2t_a2s": {
+          "early_may_median": 8.4232,
+          "late_aug_sep_median": 8.4398,
+          "delta_pct": 0.2,
+          "slope_per_30_days": 0.0026,
+          "psi": 0.0384,
+          "psi_status": "ESTAVEL"
+        },
+        "pa_corrente_mediana_a": {
+          "early_may_median": 1.2808,
+          "late_aug_sep_median": 1.2799,
+          "delta_pct": -0.07,
+          "slope_per_30_days": -0.0004,
+          "psi": 0.1937,
+          "psi_status": "DRIFT_MODERADO"
+        },
+        "jm_corrente_mediana_a": {
+          "early_may_median": 1.2824,
+          "late_aug_sep_median": 1.2834,
+          "delta_pct": 0.08,
+          "slope_per_30_days": 0.0004,
+          "psi": 0.1063,
+          "psi_status": "DRIFT_MODERADO"
+        },
+        "pa_duracao_s": {
+          "early_may_median": 4.278,
+          "late_aug_sep_median": 4.28,
+          "delta_pct": 0.05,
+          "slope_per_30_days": 0.0012,
+          "psi": 0.1442,
+          "psi_status": "DRIFT_MODERADO"
+        },
+        "jm_duracao_s": {
+          "early_may_median": 4.379,
+          "late_aug_sep_median": 4.381,
+          "delta_pct": 0.05,
+          "slope_per_30_days": -0.0004,
+          "psi": 0.167,
+          "psi_status": "DRIFT_MODERADO"
+        },
+        "defasagem_pa_jm_inicio_s": {
+          "early_may_median": 0.102,
+          "late_aug_sep_median": 0.101,
+          "delta_pct": -0.98,
+          "slope_per_30_days": -0.0016,
+          "psi": 0.1324,
+          "psi_status": "DRIFT_MODERADO"
+        }
+      }
+    }
+  },
+  "camada_2_surrogate_simulado_regra_fisica": {
+    "metricas_fidelidade": {
+      "aviso_metodologico": "METRICAS DE FIDELIDADE DO SURROGATE A REGRA FISICA/ANOMALIA NAO SUPERVISIONADA. NAO representam acuracia contra falhas reais de Ordem de Servico (ausentes no pacote).",
+      "origem_rotulo": "SIMULADO_REGRA_FISICA",
+      "split_temporal": {
+        "train_period": "2026-05-01 a 2026-07-31",
+        "test_period": "2026-08-01 a 2026-09-04",
+        "train_rows": 54063,
+        "test_rows": 29343,
+        "positive_rate_train_pct": 5.37,
+        "positive_rate_test_pct": 4.31
+      },
+      "roc_auc_surrogate": 0.9942,
+      "pr_auc_surrogate": 0.916,
+      "f1_surrogate": 0.7596
+    },
+    "shap_top5_global": [
+      {
+        "feature": "jm_duracao_s",
+        "feature_pt": "Duracao JM (s)",
+        "mean_abs_shap": 0.7275000214576721,
+        "origem": "SIMULADO_REGRA_FISICA"
+      },
+      {
+        "feature": "jm_energia_i2t_a2s",
+        "feature_pt": "Energia Termica I2t JM (A2.s)",
+        "mean_abs_shap": 0.570110023021698,
+        "origem": "SIMULADO_REGRA_FISICA"
+      },
+      {
+        "feature": "jm_corrente_mediana_a",
+        "feature_pt": "Patamar Mediano JM (A)",
+        "mean_abs_shap": 0.493910014629364,
+        "origem": "SIMULADO_REGRA_FISICA"
+      },
+      {
+        "feature": "delta_patamar_jm_pa_a",
+        "feature_pt": "Delta Patamar JM-PA (A)",
+        "mean_abs_shap": 0.4735400080680847,
+        "origem": "SIMULADO_REGRA_FISICA"
+      },
+      {
+        "feature": "pa_energia_i2t_a2s",
+        "feature_pt": "Energia Termica I2t PA (A2.s)",
+        "mean_abs_shap": 0.39680999517440796,
+        "origem": "SIMULADO_REGRA_FISICA"
+      }
+    ]
+  },
+  "outputs": {
+    "diagnosticos_episodios_rows": 99555,
+    "tendencia_drift_diaria_rows": 307,
+    "amostra_curvas_mvp_rows": 1765,
+    "evidencias_geradas": [
+      "01_cobertura_temporal_taxa_amostragem.png",
+      "02_assinatura_fisica_pa_jm_curvas.png",
+      "03_acoplamento_pa_jm_e_pareamento_4123_4124.png",
+      "04_anomalias_e_drift_baseline.png",
+      "05_explicabilidade_shap_surrogate.png",
+      "06_matriz_risco_financeiro_simulada.png"
+    ]
+  },
+  "elapsed_seconds": 22.21
+}

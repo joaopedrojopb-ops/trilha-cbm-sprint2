@@ -1,0 +1,16 @@
+{
+  "file_name": "TRILHA_CBM_Sprint2_Video_Pitch_Vertex_Data.mp4",
+  "size_bytes": 13543676,
+  "size_mb": 12.92,
+  "duration_s": 269.31,
+  "duration_formatted": "04:29.31",
+  "width": 1920,
+  "height": 1080,
+  "fps": 29.997403472770554,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "audio_sample_rate": 48000,
+  "audio_channels": 2,
+  "tts_engine": "edge-tts (pt-BR-AntonioNeural, rate=+12%)",
+  "status": "APROVADO"
+}

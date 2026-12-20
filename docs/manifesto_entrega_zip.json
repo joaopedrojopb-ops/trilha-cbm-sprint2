@@ -1,0 +1,15 @@
+{
+  "package_name": "1TSCOR_Sprint_2_Entrega_Final_TRILHA_CBM_Vertex_Data.zip",
+  "generated_at_iso": "2026-12-20T18:45:30",
+  "zip_size_bytes": 21684099,
+  "zip_size_mb": 20.68,
+  "uncompressed_size_mb": 34.57,
+  "total_files": 53,
+  "sha256": "6b24d792e690e33828e40033b4f43fb835957cb236c41fb86549d23d3bc7a336",
+  "crc_testzip_ok": true,
+  "extract_verify_ok": true,
+  "sanitize_pre_files": 31,
+  "sanitize_zip_files": 33,
+  "sanitize_findings": 0,
+  "status": "APROVADO"
+}

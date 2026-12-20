@@ -1,0 +1,157 @@
+{
+  "pipeline": "TRILHA_CBM_ETL_DUCKDB_PARQUET",
+  "executed_at_iso": "2026-12-20T17:44:20",
+  "baseline_window": {
+    "start": "2026-05-01 00:00:00",
+    "end_inclusive": "2026-09-04 23:59:59.999"
+  },
+  "domain_glossary": {
+    "PA": "Ponta de Agulha",
+    "JM": "Jacare Movel"
+  },
+  "equipments": [
+    {
+      "equipamento": "MCH_4123",
+      "arquivo_origem": "MCH_4123_JM_PA.csv",
+      "raw_size_bytes": 8548446210,
+      "raw_size_gb": 7.961,
+      "valid_rows": 135143424,
+      "rejected_rows": 1,
+      "rejected_samples": [
+        {
+          "line": 135143441,
+          "column_name": "MCH_4123_JM Value",
+          "error_message": "Expected Number of Columns: 6 Found: 1",
+          "csv_line_preview": "\n06/09/0"
+        }
+      ],
+      "min_ts": "2025-10-29 12:34:01.526000",
+      "max_ts": "2026-09-06 07:41:16.182000",
+      "distinct_days": 188,
+      "active_days": 154,
+      "pa_ts_divergences": 0,
+      "ms_digits_distribution": {
+        "1_digit": 1347269,
+        "2_digits": 12159232,
+        "3_digits": 121636923,
+        "unpadded_pct": 9.99
+      },
+      "ooo_without_lpad_active": 202004,
+      "ooo_with_lpad": 0,
+      "duplicate_ts": 0,
+      "bad_null_rows": 38,
+      "negative_rows": 0,
+      "jm_active_rows": 2161982,
+      "pa_active_rows": 2142340,
+      "any_active_rows": 2232241,
+      "both_zero_rows": 132911145,
+      "baseline_window_rows": 103203004,
+      "gaps_gt_1min": 220,
+      "gaps_gt_1h": 51,
+      "gaps_gt_1day": 21,
+      "max_gap_days": 35.487,
+      "jm_active_mean_a": 1.338,
+      "jm_active_std_a": 0.3527,
+      "jm_max_a": 4.1578,
+      "jm_quantiles_p10_p50_p90_p95_p99": [
+        1.2689,
+        1.2748,
+        1.3247,
+        1.3775,
+        3.5672
+      ],
+      "pa_active_mean_a": 1.3561,
+      "pa_active_std_a": 0.3873,
+      "pa_max_a": 4.4053,
+      "pa_quantiles_p10_p50_p90_p95_p99": [
+        1.2853,
+        1.292,
+        1.3012,
+        1.3921,
+        3.8188
+      ],
+      "active_parquet_file": "telemetria_ativa_MCH_4123.parquet",
+      "active_parquet_rows": 2232279,
+      "active_parquet_size_mb": 25.46,
+      "compression_ratio_x": 320.2,
+      "elapsed_seconds": 163.68
+    },
+    {
+      "equipamento": "MCH_4124",
+      "arquivo_origem": "MCH_4124_JM_PA.csv",
+      "raw_size_bytes": 8978642982,
+      "raw_size_gb": 8.362,
+      "valid_rows": 142000000,
+      "rejected_rows": 0,
+      "rejected_samples": [],
+      "min_ts": "2025-10-29 12:33:46.931000",
+      "max_ts": "2026-09-07 20:58:35.070000",
+      "distinct_days": 189,
+      "active_days": 153,
+      "pa_ts_divergences": 0,
+      "ms_digits_distribution": {
+        "1_digit": 1415623,
+        "2_digits": 12775912,
+        "3_digits": 127808465,
+        "unpadded_pct": 9.99
+      },
+      "ooo_without_lpad_active": 203005,
+      "ooo_with_lpad": 0,
+      "duplicate_ts": 0,
+      "bad_null_rows": 38,
+      "negative_rows": 0,
+      "jm_active_rows": 2168462,
+      "pa_active_rows": 2118219,
+      "any_active_rows": 2230321,
+      "both_zero_rows": 139769641,
+      "baseline_window_rows": 103201328,
+      "gaps_gt_1min": 216,
+      "gaps_gt_1h": 52,
+      "gaps_gt_1day": 22,
+      "max_gap_days": 35.486,
+      "jm_active_mean_a": 1.3489,
+      "jm_active_std_a": 0.3803,
+      "jm_max_a": 4.3772,
+      "jm_quantiles_p10_p50_p90_p95_p99": [
+        1.2755,
+        1.2829,
+        1.3149,
+        1.3997,
+        3.7663
+      ],
+      "pa_active_mean_a": 1.3424,
+      "pa_active_std_a": 0.3815,
+      "pa_max_a": 4.3294,
+      "pa_quantiles_p10_p50_p90_p95_p99": [
+        1.2726,
+        1.2798,
+        1.2892,
+        1.3604,
+        3.7773
+      ],
+      "active_parquet_file": "telemetria_ativa_MCH_4124.parquet",
+      "active_parquet_rows": 2230359,
+      "active_parquet_size_mb": 25.39,
+      "compression_ratio_x": 337.2,
+      "elapsed_seconds": 178.04
+    }
+  ],
+  "totals": {
+    "valid_rows": 277143424,
+    "rejected_rows": 1,
+    "ooo_without_lpad_active": 405009,
+    "ooo_with_lpad": 0,
+    "duplicate_ts": 0,
+    "pa_ts_divergences": 0,
+    "bad_null_rows": 76,
+    "negative_rows": 0,
+    "total_raw_gb": 16.323,
+    "elapsed_total_seconds": 344.94
+  },
+  "consolidated_outputs": {
+    "telemetria_ativa_mb": 50.75,
+    "cobertura_diaria_kb": 16.12,
+    "gaps_temporais_kb": 8.72,
+    "qualidade_bad_null_rows": 76
+  }
+}

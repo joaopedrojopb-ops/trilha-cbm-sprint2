@@ -1,0 +1,84 @@
+{
+  "pipeline": "TRILHA_CBM_FEATURE_ENGINEERING_DT_REAL",
+  "executed_at_iso": "2026-12-20T17:49:03",
+  "parameters": {
+    "episode_gap_s": 2.5,
+    "pair_max_lag_s": 15.0,
+    "overcurrent_threshold_a": 1.8,
+    "stall_threshold_a": 2.5
+  },
+  "total_episodes": 99555,
+  "total_paired_maneuvers": 49206,
+  "paired_lag_4123_4124_baseline_p10_p50_p90_s": [
+    -2.321,
+    0.302,
+    0.421
+  ],
+  "equipments": [
+    {
+      "equipamento": "MCH_4123",
+      "episodios_totais": 49971,
+      "episodios_baseline_completos": 41893,
+      "episodios_pareados": 49206,
+      "taxa_pareamento_pct": 98.47,
+      "duracao_total_mediana_s": 4.479,
+      "pa_duracao_mediana_s": 4.28,
+      "jm_duracao_mediana_s": 4.37,
+      "pa_pico_p50_p95_p99_a": [
+        3.7627,
+        4.2692,
+        4.3278
+      ],
+      "jm_pico_p50_p95_p99_a": [
+        3.5174,
+        4.0493,
+        4.0992
+      ],
+      "pa_patamar_mediana_a": 1.2921,
+      "jm_patamar_mediana_a": 1.2753,
+      "pa_energia_i2t_mediana_a2s": 8.4644,
+      "jm_energia_i2t_mediana_a2s": 8.1897,
+      "defasagem_pa_jm_p10_p50_p90_s": [
+        0.07,
+        0.111,
+        0.21
+      ],
+      "episodios_com_bad_null_proximo": 0
+    },
+    {
+      "equipamento": "MCH_4124",
+      "episodios_totais": 49584,
+      "episodios_baseline_completos": 41517,
+      "episodios_pareados": 49206,
+      "taxa_pareamento_pct": 99.24,
+      "duracao_total_mediana_s": 4.482,
+      "pa_duracao_mediana_s": 4.278,
+      "jm_duracao_mediana_s": 4.379,
+      "pa_pico_p50_p95_p99_a": [
+        3.7263,
+        4.1737,
+        4.2315
+      ],
+      "jm_pico_p50_p95_p99_a": [
+        3.7282,
+        4.2533,
+        4.3036
+      ],
+      "pa_patamar_mediana_a": 1.2804,
+      "jm_patamar_mediana_a": 1.2831,
+      "pa_energia_i2t_mediana_a2s": 8.2577,
+      "jm_energia_i2t_mediana_a2s": 8.4303,
+      "defasagem_pa_jm_p10_p50_p90_s": [
+        0.0,
+        0.102,
+        0.203
+      ],
+      "episodios_com_bad_null_proximo": 0
+    }
+  ],
+  "outputs": {
+    "features_episodios_mb": 10.2,
+    "pareamento_4123_4124_mb": 2.33
+  },
+  "elapsed_seconds": 7.41
+}
