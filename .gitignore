@@ -1,0 +1,41 @@
+# Dados brutos, pacotes, videos e arquivos volumosos (nunca versionar)
+*.csv
+*.zip
+*.mp4
+*.duckdb
+*.duckdb.wal
+data/raw/
+data/interim/
+Sprint_1/
+
+# Artefatos Parquet pesados (>10 MB) e modelos serializados (regeneraveis via ETL/treino)
+# (mantemos apenas resumos leves <= 2,5 MB e JSONs de auditoria)
+data/processed/telemetria_ativa.parquet
+data/processed/features_episodios.parquet
+data/processed/diagnosticos_episodios.parquet
+models/artifacts/*.joblib
+
+# Ambiente Python e caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Segredos, credenciais e variaveis locais (LGPD / seguranca)
+.env
+.env.*
+*.pem
+*.key
+*.secret
+*.pfx
+*.p12
+credentials.json
+secrets.toml
+
+# Sistema operacional e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
