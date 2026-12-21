@@ -1,8 +1,8 @@
 {
   "scanner": "TRILHA_CBM_SANITIZE_CHECK",
-  "executed_at_iso": "2026-12-20T20:16:46",
+  "executed_at_iso": "2026-12-20T21:27:29",
   "scanned_root_name": "Sprint_2",
-  "scanned_files_count": 34,
+  "scanned_files_count": 35,
   "total_findings": 0,
   "status": "APROVADO",
   "findings": []

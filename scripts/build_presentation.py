@@ -304,9 +304,9 @@ def build_presentation() -> Path:
     pm.font.bold = True
     pm.font.color.rgb = WHITE
     pm2 = tfm.add_paragraph()
-    pm2.text = "Entrega Sprint 2  |  100% Reprodutivel (DuckDB + Python + Streamlit)  |  Conformidade & LGPD Auditadas"
+    pm2.text = "GitHub: https://github.com/joaopedrojpb-ops/trilha-cbm-sprint2  |  Video Pitch: https://youtu.be/kvcWn8qH73w"
     pm2.font.size = Pt(12)
-    pm2.font.color.rgb = RGBColor(0xBD, 0xC3, 0xC7)
+    pm2.font.color.rgb = RGBColor(0xF4, 0xC4, 0x30)
 
     # -------------------------------------------------------------------------
     # SLIDE 2 — IDENTIFICACAO E CONTINUIDADE SPRINT 1 -> SPRINT 2
@@ -900,10 +900,10 @@ def build_presentation() -> Path:
         5.05,
         12.33,
         1.8,
-        "Artefatos e Links Consolidados da Entrega (docs/links.txt)",
+        "Artefatos e Links Consolidados da Entrega (docs/links.txt e linkvideo.txt)",
         [
-            "Pacote ZIP completo: codigo-fonte (etl/, features/, models/, app/, scripts/, tests/), DDL/SQL atualizado, README.md, roteiro de video pitch (<=5 min), evidencias 200 DPI e esta apresentacao.",
-            "Referencias externas (conferencia/publicacao manual pelo aluno): atividade FIAP ON registrada em docs/links.txt; links finais do repositorio GitHub, video pitch (YouTube Nao Listado) e deploy opcional do MVP.",
+            "Repositorio GitHub oficial (publicado): https://github.com/joaopedrojpb-ops/trilha-cbm-sprint2 (codigo-fonte, ETL, features, modelos, MVP Streamlit, DDL/SQL, testes e docs).",
+            "Video Pitch oficial (YouTube Nao Listado): https://youtu.be/kvcWn8qH73w  |  Atividade FIAP ON registrada em docs/links.txt e deploy opcional do MVP.",
         ],
         NAVY,
         SOFT_YELLOW,

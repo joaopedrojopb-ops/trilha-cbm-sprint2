@@ -8,12 +8,12 @@ Status: ACESSO_AUTENTICADO_CONFERENCIA_MANUAL_PENDENTE
 Observacao: Portal requer login/SSO institucional; enunciado consolidado seguido integralmente a partir das diretrizes fornecidas e artefatos locais.
 
 [REPOSITORIO_GITHUB]
-URL: PENDENTE_PUBLICACAO_MANUAL (inserir link do repositorio GitHub publico/privado autorizado antes do envio final)
-Status: PENDENTE_MANUAL
+URL: https://github.com/joaopedrojpb-ops/trilha-cbm-sprint2
+Status: PUBLICADO
 
 [VIDEO_PITCH_YOUTUBE_NAO_LISTADO]
-URL: PENDENTE_UPLOAD_MANUAL (gravar ate 5 min seguindo docs/roteiro_video_pitch.md e subir como Nao Listado)
-Status: PENDENTE_MANUAL
+URL: https://youtu.be/kvcWn8qH73w
+Status: PUBLICADO (YouTube Nao Listado — duracao 04:47, 1920x1080)
 
 [MVP_STREAMLIT_DEPLOY]
 URL: PENDENTE_DEPLOY_MANUAL (execucao local validada via `uv run streamlit run app/dashboard_cbm.py`; publicar opcionalmente no Streamlit Community Cloud com dados anonimizados/agregados)

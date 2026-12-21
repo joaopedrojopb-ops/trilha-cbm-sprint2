@@ -113,8 +113,8 @@ def build_scenes() -> list[SceneSpec]:
             title="TRILHA CBM — Sprint 2: Evidências de Construção",
             subtitle="Grupo Vertex Data | Turma 1TSCOR | RM 574404 | FIAP / Motiva - ViaQuatro (Linha 4-Amarela)",
             narration_tts=(
-                "Olá! Sou João Pedro Campello, do grupo Vertex Data, turma um T-S-C-O-R, "
-                "apresentando a Sprint dois do TRILHA C-B-M para o desafio Motiva e ViaQuatro na Linha Quatro Amarela. "
+                "Olá! Sou João Pedro Campêlo, do grupo Vértex Dâta, turma um Tê Ésse Cê Ó Érre, "
+                "apresentando a Sprint dois do TRILHA Cê Bê Ême para o desafio Motiva e Via Quatro na Linha Quatro Amarela. "
                 "Evoluímos a arquitetura da Sprint um para Manutenção Baseada na Condição de Máquinas de Chave, "
                 "validando o pipeline ponta a ponta sobre dezessete vírgula cinco gigabytes de telemetria real."
             ),
@@ -128,20 +128,21 @@ def build_scenes() -> list[SceneSpec]:
         SceneSpec(
             scene_id=2,
             part_num=1,
-            part_label="PARTE 1/6 — DOMÍNIO E CONTINUIDADE SPRINT 1 -> 2",
-            title="Domínio Validado (PA & JM) e Premissa de Segurança",
-            subtitle="Operação automatizada de sinalização com foco rigoroso em mitigar Falsos Negativos",
+            part_label="PARTE 1/6 — GLOSSÁRIO AMV / MCH_4123 / MCH_4124 E FOCO EM FN",
+            title="Glossário Técnico (AMV, PA, JM) e Mitigação de Falsos Negativos",
+            subtitle="MCH_4123 e MCH_4124 sob operação automatizada de sinalização com prioridade absoluta em segurança",
             narration_tts=(
-                "Consolidamos duas premissas centrais com a sinalização. "
-                "P-A é Ponta de Agulha e J-M é Jacaré Móvel, motor mais pesado do Aparelho de Mudança de Via, "
+                "Começamos pelo glossário validado com a sinalização. "
+                "A-M-V é o Aparelho de Mudança de Via; M-C-H quatro um dois três e M-C-H quatro um dois quatro "
+                "são as duas máquinas de chave monitoradas; P-A é Ponta de Agulha e J-M é Jacaré Móvel, "
                 "ambos sujeitos a travamento ou embreagem. "
-                "Sob operação automatizada de sinalização, nossa prioridade máxima de segurança é "
-                "mitigar Falsos Negativos, sem descartar alertas cegamente."
+                "Sob operação automatizada de sinalização, nossa prioridade de segurança é mitigar Falsos Negativos, "
+                "sem nunca descartar alertas cegamente."
             ),
             captions=[
-                "Domínio validado: PA = Ponta de Agulha | JM = Jacaré Móvel (ambos sujeitos a travamento/embreagem).",
-                "Operação automatizada de sinalização ferroviária: monitoramento contínuo sem intervenção manual por manobra.",
-                "Premissa de segurança: priorizar a mitigação de Falsos Negativos (FN), sem descarte cego de alertas.",
+                "Glossário validado: AMV = Aparelho de Mudança de Via | MCH_4123 e MCH_4124 = Máquinas de Chave monitoradas.",
+                "PA = Ponta de Agulha | JM = Jacaré Móvel (motor mais pesado; travamento/embreagem ocorrem em ambos).",
+                "Operação automatizada de sinalização com prioridade máxima em mitigar Falsos Negativos (FN).",
             ],
             layout="domain_continuity",
         ),
@@ -153,11 +154,11 @@ def build_scenes() -> list[SceneSpec]:
             title="Pipeline ETL Out-of-Core: 17,53 GB -> 50,75 MB (329x)",
             subtitle="Auditoria em 100% dos 277,1 milhões de registros de MCH_4123 e MCH_4124",
             narration_tts=(
-                "Nosso E-T-L paralelo em DuckDB e Python auditou duzentos e setenta e sete vírgula um milhões "
+                "Nosso E-T-L paralelo em Dâque Dê Bê e Páiton auditou duzentos e setenta e sete vírgula um milhões "
                 "de linhas das máquinas M-C-H quatro um dois três e M-C-H quatro um dois quatro. "
                 "Aplicamos L-P-A-D de três dígitos nos milissegundos, zerando inversões cronológicas e duplicatas. "
-                "Descartamos a linha final truncada, preservamos os setenta e seis registros Bad null "
-                "e comprimimos os dados em trezentas e vinte e nove vezes, para cinquenta vírgula setenta e cinco megabytes em Parquet."
+                "Descartamos a linha final truncada, preservamos os setenta e seis registros béd nûl "
+                "e comprimimos os dados em trezentas e vinte e nove vezes, para cinquenta vírgula setenta e cinco megabytes em Parquê."
             ),
             captions=[
                 "ETL DuckDB + Python: 277.143.424 linhas válidas de MCH_4123 e MCH_4124 comprimidas em 329x (50,75 MB Parquet).",
@@ -173,11 +174,11 @@ def build_scenes() -> list[SceneSpec]:
             title="Por que Contagem de Linhas Falha: dt Real e Janela Baseline",
             subtitle="Taxa de amostragem oscila entre ~125 Hz, 10 Hz e ~52 Hz; gaps sincronizados antes de maio/2026",
             narration_tts=(
-                "A taxa de amostragem varia entre cento e vinte e cinco, dez e cinquenta e dois hertz, "
-                "provando que contagem de linhas distorce duração e energia. "
+                "A taxa de amostragem varia entre cento e vinte e cinco, dez e cinquenta e dois hertz: "
+                "usar contagem de linhas distorceria duração e energia em até doze vezes. "
                 "Também detectamos lacunas sincronizadas de até trinta e cinco dias antes de maio. "
-                "Por isso, calculamos tudo com dê tê real em segundos e priorizamos o bloco contínuo "
-                "de primeiro de maio a quatro de setembro para baseline e tendência."
+                "Por isso, calculamos tudo com dê tê real em segundos — garantindo medições físicas corretas — "
+                "e priorizamos o bloco contínuo de primeiro de maio a quatro de setembro como linha de base, o beis-láine."
             ),
             captions=[
                 "Taxa de amostragem variável (~125 Hz, 10 Hz, ~52 Hz): duração e energia exigem dt real em segundos.",
@@ -238,7 +239,7 @@ def build_scenes() -> list[SceneSpec]:
             narration_tts=(
                 "Como não existem rótulos reais de Ordens de Serviço neste pacote, "
                 "nossa Camada um oficial é cem por cento não supervisionada: "
-                "Isolation Forest por equipamento, Z-score M-A-D com piso físico e drift diário P-S-I. "
+                "Aizolêichon Fórest por equipamento, Zê-score M-A-D com piso físico e drift diário P-S-I. "
                 "A energia I ao quadrado t manteve-se estável, com P-S-I abaixo de zero vírgula zero quatro, "
                 "enquanto duração e patamar indicaram drift moderado para vigilância contínua."
             ),
@@ -258,10 +259,10 @@ def build_scenes() -> list[SceneSpec]:
             subtitle="Explicabilidade coerente com a Sprint 1 — fidelidade à fronteira física (NÃO é recall de OS real)",
             narration_tts=(
                 "Na Camada dois, explicitamente rotulada como simulação por regra física, "
-                "um surrogate X-G-Boost com divisão temporal estrita atingiu zero vírgula noventa e nove de R-O-C A-U-C "
+                "um surrogate Équis-Gê-Búst com divisão temporal estrita atingiu zero vírgula noventa e nove de Róque A U C "
                 "em fidelidade à fronteira física. "
-                "Via SHAP, Duração e Energia I ao quadrado t do Jacaré Móvel lideram a explicação dos alertas, "
-                "reforçando que isso não mede recall de Ordens de Serviço reais."
+                "Com explicabilidade Chép, Duração e Energia I ao quadrado t do Jacaré Móvel lideram o diagnóstico dos desvios, "
+                "entregando o fator principal por episódio — sem confundir isso com recall de Ordens de Serviço reais."
             ),
             captions=[
                 "Camada 2 rotulada como SIMULADO_REGRA_FISICA: surrogate XGBoost + SHAP (split temporal Mai–Jul -> Ago–Set).",
@@ -300,11 +301,11 @@ def build_scenes() -> list[SceneSpec]:
             title="MVP Navegável em Streamlit: 5 Abas e Apoio Human-in-the-Loop",
             subtitle="Execução instantânea sobre Parquets processados para Engenharia CBM, Campo e CCO",
             narration_tts=(
-                "No nosso M-V-P navegável em Streamlit, organizado em cinco abas com banner permanente de transparência, "
-                "o engenheiro alterna contexto horário sem suprimir alertas, prioriza episódios críticos "
+                "No nosso M-V-P navegável em Strim-lít, organizado em cinco abas com banner permanente de transparência, "
+                "o engenheiro alterna o contexto horário sem suprimir alertas, prioriza episódios críticos "
                 "e simula a aprovação humana de Ordens de Serviço no C-C-O. "
                 "O painel também exibe curvas reais de Ponta de Agulha e Jacaré Móvel, "
-                "drift P-S-I, par conjugado, SHAP simulado e auditoria de conformidade."
+                "drift P-S-I, par conjugado, Chép simulado e auditoria de conformidade."
             ),
             captions=[
                 "MVP Streamlit (app/dashboard_cbm.py): 5 abas interativas sobre os Parquets com banner de transparência permanente.",
@@ -319,15 +320,15 @@ def build_scenes() -> list[SceneSpec]:
             part_num=6,
             part_label="PARTE 6/6 — ARQUITETURA IMPLEMENTADA VS FUTURA & DDL",
             title="Arquitetura Implementada (Sprint 2) vs. Evolução Futura (Sprint 3)",
-            subtitle="Modelo relacional 3FN atualizado (DDL Oracle + SQL DuckDB) e roadmap corporativo",
+            subtitle="Modelo relacional 3NF atualizado (DDL Oracle + SQL DuckDB) e roadmap corporativo",
             narration_tts=(
                 "Separamos claramente a arquitetura já implementada na Sprint dois "
-                "— E-T-L em DuckDB, features com dê tê real, anomalias, M-V-P e D-D-L relacional três F-N com S-Q-L validado — "
+                "— E-T-L em Dâque Dê Bê, features com dê tê real, anomalias, M-V-P e D-D-L relacional três N F com S-Q-L validado — "
                 "da evolução futura na Sprint três: histórico real de Ordens de Serviço, "
                 "sensores adicionais, gêmeo climático e co-piloto R-A-G em manuais autorizados."
             ),
             captions=[
-                "Faixa superior (Sprint 2): ETL DuckDB, features dt real, Isolation Forest/MAD, Surrogate SHAP, MVP e DDL 3FN.",
+                "Faixa superior (Sprint 2): ETL DuckDB, features dt real, Isolation Forest/MAD, Surrogate SHAP, MVP e DDL 3NF.",
                 "Faixa inferior (Sprint 3): OS reais para treino supervisionado, sensores extras/clima, Co-Piloto RAG e Oracle.",
             ],
             layout="chart_wide",
@@ -340,16 +341,16 @@ def build_scenes() -> list[SceneSpec]:
             title="Governança, Ética/LGPD, Qualidade e Próximos Passos",
             subtitle="sanitize_check.py = 0 achados | 8/8 testes pytest | 0 erros ruff | Pacote pronto para Sprint 3",
             narration_tts=(
-                "Encerramos com rigor de governança: todos os testes unitários e análise estática passaram, "
+                "Encerramos com governança auditada: testes unitários e análise estática aprovados, "
                 "e o auditor de sanitização varreu código, S-Q-L, slides e legendas com zero achados "
                 "de termos restritos, credenciais ou dados pessoais, em conformidade com a L-G-P-D. "
-                "O TRILHA C-B-M apoia decisões humanas sem caráter punitivo e está pronto para a Sprint três. "
-                "Muito obrigado!"
+                "Todo o projeto está publicado no GitHub em: github ponto com, barra, joão pedro, jota pê bê, hífen, ópis, "
+                "barra, trilha, hífen, cê bê ême, hífen, sprint dois. Muito obrigado!"
             ),
             captions=[
-                "Auditoria automatizada: sanitize_check.py = 0 achados (código, SQL, slides e legendas) | 8/8 pytest | 0 erros ruff.",
-                "Ética e LGPD: apoio humano à decisão (Human-in-the-Loop), zero dados pessoais, zero termos técnicos restritos.",
-                "TRILHA CBM — Grupo Vertex Data (1TSCOR) | Pronto para calibração com OS reais na Sprint 3. Obrigado!",
+                "Auditoria: sanitize_check.py = 0 achados (código, SQL, slides e legendas) | 8/8 pytest | 0 erros ruff.",
+                "Ética e LGPD: apoio humano (Human-in-the-Loop), zero dados pessoais, foco em mitigar Falsos Negativos.",
+                "Repositório público: https://github.com/joaopedrojpb-ops/trilha-cbm-sprint2 | Grupo Vertex Data — Obrigado!",
             ],
             layout="closing",
         ),
@@ -380,8 +381,19 @@ async def _synthesize_edge_tts(scenes: list[SceneSpec], out_dir: Path) -> dict[s
     records = []
     for sc in scenes:
         mp3_path = out_dir / f"scene_{sc.scene_id:02d}.mp3"
-        comm = edge_tts.Communicate(text=sc.narration_tts, voice=VOICE_PT_BR, rate=VOICE_RATE)
-        await comm.save(str(mp3_path))
+        last_err: Exception | None = None
+        for attempt in range(1, 5):
+            try:
+                comm = edge_tts.Communicate(text=sc.narration_tts, voice=VOICE_PT_BR, rate=VOICE_RATE)
+                await comm.save(str(mp3_path))
+                last_err = None
+                break
+            except Exception as exc:
+                last_err = exc
+                print(f"[TTS] Cena {sc.scene_id:02d} tentativa {attempt}/4 falhou ({type(exc).__name__}); aguardando retry...")
+                await asyncio.sleep(2.0 * attempt)
+        if last_err is not None:
+            raise last_err
         dur = _probe_audio_duration(mp3_path)
         records.append(
             {
@@ -392,6 +404,7 @@ async def _synthesize_edge_tts(scenes: list[SceneSpec], out_dir: Path) -> dict[s
             }
         )
         print(f"[TTS] Cena {sc.scene_id:02d} OK | {dur:.2f}s | {len(sc.narration_tts.split())} palavras")
+        await asyncio.sleep(0.6)
 
     total_audio = sum(r["duration_s"] for r in records)
     manifest = {
@@ -524,9 +537,11 @@ def _base_frame(sc: SceneSpec, total_scenes: int) -> Image.Image:
     draw.rectangle((0, 0, WIDTH, 132), fill=C_NAVY)
     draw.rectangle((0, 132, WIDTH, 142), fill=C_YELLOW)
 
-    # Pill da parte
+    # Pill da parte (largura dinamica pelo texto)
     f_part = _get_font(18, bold=True)
-    _draw_rounded_rect(draw, (56, 16, 560, 48), radius=8, fill=C_BLUE)
+    pb = draw.textbbox((0, 0), sc.part_label, font=f_part)
+    pill_right = max(560, 56 + (pb[2] - pb[0]) + 34)
+    _draw_rounded_rect(draw, (56, 16, pill_right, 48), radius=8, fill=C_BLUE)
     draw.text((72, 20), sc.part_label, font=f_part, fill=C_YELLOW)
 
     # Indicador de progresso no canto superior direito
@@ -627,15 +642,15 @@ def _render_scene_base(
             175,
             875,
             375,
-            "Domínio Validado pela Equipe de Sinalização",
+            "Glossário Técnico Validado (AMV / MCH / PA / JM)",
             [
-                "PA = Ponta de Agulha | JM = Jacaré Móvel (motor adicional mais pesado do AMV).",
-                "Travamento mecânico ou atuação de embreagem podem ocorrer tanto em PA quanto em JM.",
+                "AMV = Aparelho de Mudança de Via; MCH_4123 e MCH_4124 = Máquinas de Chave monitoradas.",
+                "PA = Ponta de Agulha | JM = Jacaré Móvel (motor mais pesado; travamento/embreagem ocorrem em ambos).",
                 "Operação automatizada de sinalização: manobras acionadas por lógica automática de rotas.",
                 "Curva de corrente pode apresentar picos na partida (inrush) e na finalização/travamento.",
             ],
             accent=C_NAVY,
-            body_size=23,
+            body_size=22,
         )
         _draw_card(
             draw,
@@ -662,7 +677,7 @@ def _render_scene_base(
             345,
             "Coerência e Evolução Disciplinada: Sprint 1 (Ideação) -> Sprint 2 (Evidências Reais)",
             [
-                "Sprint 1: Arquitetura conceitual, stakeholders (Campo, Engenharia CBM, CCO), DDL Oracle 3FN e proposta XGBoost/SHAP/Streamlit.",
+                "Sprint 1: Arquitetura conceitual, stakeholders (Campo, Engenharia CBM, CCO), DDL Oracle 3NF e proposta XGBoost/SHAP/Streamlit.",
                 "Sprint 2: Execução real sobre 17,53 GB (MCH_4123 e MCH_4124), ETL DuckDB -> Parquet, 99.555 episódios com dt real, Isolation Forest + drift PSI, surrogate SHAP simulado e MVP Streamlit navegável.",
                 "Conformidade reforçada: nomes técnicos proprietários neutralizados e bloqueados continuamente por sanitize_check.py.",
             ],
@@ -835,7 +850,7 @@ def _render_scene_base(
                 185,
                 "Banco de Dados & Engenharia Reprodutível",
                 [
-                    "DDL Oracle 3FN evoluído (T_TRL_TELEMETRIA_EPISODIO, T_TRL_VARIAVEL_FISICA, T_TRL_DIAGNOSTICO_IA, T_TRL_AUDITORIA_ETL, T_TRL_DRIFT_DIARIO) + SQL DuckDB validado.",
+                    "DDL Oracle 3NF evoluído (T_TRL_TELEMETRIA_EPISODIO, T_TRL_VARIAVEL_FISICA, T_TRL_DIAGNOSTICO_IA, T_TRL_AUDITORIA_ETL, T_TRL_DRIFT_DIARIO) + SQL DuckDB validado.",
                     "Separação transparente entre o que já executa na Sprint 2 (faixa azul) e integrações corporativas da Sprint 3 (faixa amarela).",
                 ],
                 accent=C_NAVY,
@@ -1035,15 +1050,15 @@ def _render_scene_base(
         )
         draw.text(
             (110, 795),
-            "Desafio FIAP / Motiva — ViaQuatro (Linha 4-Amarela)   •   100% Reprodutível com DuckDB, Python e Streamlit",
-            font=_get_font(23, bold=False),
-            fill=(214, 234, 248),
+            "Repositório GitHub: https://github.com/joaopedrojpb-ops/trilha-cbm-sprint2",
+            font=_get_font(26, bold=True),
+            fill=C_YELLOW,
         )
         draw.text(
             (110, 850),
-            "Obrigado pela atenção!",
-            font=_get_font(28, bold=True),
-            fill=C_YELLOW,
+            "Desafio FIAP / Motiva — ViaQuatro (Linha 4-Amarela)   •   Obrigado pela atenção!",
+            font=_get_font(24, bold=False),
+            fill=(214, 234, 248),
         )
         return img
 

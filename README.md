@@ -2,7 +2,9 @@
 
 **Projeto:** TRILHA CBM (*Telemetria, Risco, Inteligencia, Linha, Historico e Amarela — Condition-Based Maintenance*)  
 **Grupo:** Vertex Data | **Turma:** 1TSCOR | **Aluno:** Joao Pedro Barbosa Virgilino Campello (RM 574404)  
-**Desafio:** FIAP / Motiva — ViaQuatro (Linha 4-Amarela) | **Entrega:** Sprint 2
+**Desafio:** FIAP / Motiva — ViaQuatro (Linha 4-Amarela) | **Entrega:** Sprint 2  
+**Repositorio Oficial (GitHub):** https://github.com/joaopedrojpb-ops/trilha-cbm-sprint2  
+**Video Pitch (YouTube Nao Listado):** https://youtu.be/kvcWn8qH73w
 
 ---
 
@@ -11,6 +13,8 @@
 Construir e validar, sobre dados reais de telemetria eletrica de Maquinas de Chave (AMV — `MCH_4123` e `MCH_4124`), um pipeline reprodutivel de **engenharia de dados out-of-core**, **engenharia de atributos fisicos com `dt` real**, **deteccao nao supervisionada de anomalias e drift**, **explicabilidade (XAI)** e **MVP navegavel (Streamlit)** para apoiar a transicao da manutencao baseada em calendario para a **Manutencao Baseada na Condicao (CBM)**.
 
 ### Glossario de Dominio Validado pela Equipe de Sinalizacao
+- **`AMV` = Aparelho de Mudanca de Via** (conjunto eletromecanico que realiza a mudanca de rota ferroviaria).
+- **`MCH_4123` e `MCH_4124`** = Maquinas de Chave (AMVs) monitoradas nesta entrega, operando como **par conjugado** na via.
 - **`PA` = Ponta de Agulha** (motor de acionamento das agulhas do AMV).
 - **`JM` = Jacare Movel** (motor adicional do AMV, mecanicamente mais pesado que a PA).
 - Travamento ou atuacao de embreagem podem ocorrer em **ambos os motores (`PA` e `JM`)** e sao identificados pela assinatura fisica da curva de corrente eletrica (Ampères) ao longo do tempo real (`dt`).
@@ -62,13 +66,17 @@ Sprint_2/
 ├── scripts/
 │   ├── sanitize_check.py              # Auditor automatizado de conformidade, sigilo e LGPD
 │   ├── build_presentation.py          # Gerador reprodutivel do diagrama e PPTX da Sprint 2
+│   ├── build_video_pitch.py           # Gerador reprodutivel do video pitch 1080p e legendas SRT
 │   └── package_delivery.py            # Empacotador e validador de integridade do ZIP final
 ├── docs/
 │   ├── mapeamento_sprint1_sprint2.md  # Coerencia e evolucao Sprint 1 -> Sprint 2
 │   ├── auditoria_bloco1.md            # Relatorio auditado do Bloco 1 (ETL + Sanitizacao)
 │   ├── auditoria_bloco2.md            # Relatorio auditado do Bloco 2 (Features + Modelos + SQL)
+│   ├── auditoria_bloco3.md            # Relatorio auditado do Bloco 3 (MVP + Docs + PPTX)
 │   ├── roteiro_video_pitch.md         # Roteiro cronometrado (ate 5 min, 6 partes)
-│   ├── links.txt                      # URLs do projeto (FIAP ON, GitHub, YouTube, MVP)
+│   ├── legenda_video_pitch.srt        # Legendas sincronizadas em pt-BR do video pitch
+│   ├── relatorio_video_pitch.json     # Metadados validados (resolucao, codecs, duracao) do MP4
+│   ├── links.txt                      # URLs oficiais (GitHub, FIAP ON, marcador YouTube e MVP)
 │   └── relatorio_sanitizacao.json     # Evidencia da varredura automatizada (0 achados)
 ├── apresentacao/
 │   └── EC_Sprint_2_1TSCOR_EvidenciasConstrucao_TRILHA_CBM_Vertex_Data.pptx

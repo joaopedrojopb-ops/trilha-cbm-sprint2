@@ -2,8 +2,9 @@
 
 **Grupo:** Vertex Data | **Integrante:** Joao Pedro Barbosa Virgilino Campello (RM 574404) | **Turma:** 1TSCOR  
 **Desafio:** FIAP / Motiva — ViaQuatro (Linha 4-Amarela)  
-**Duracao alvo:** **4 min 45 s** (limite maximo obrigatorio: **5 min 00 s**)  
-**Formato de entrega:** YouTube como **Nao Listado** (inserir URL final em `docs/links.txt`)  
+**Repositorio GitHub:** https://github.com/joaopedrojpb-ops/trilha-cbm-sprint2  
+**Duracao final:** **4 min 47 s** (limite maximo obrigatorio: **5 min 00 s**)  
+**Video Pitch (YouTube Nao Listado):** https://youtu.be/kvcWn8qH73w (tambem registrado em `docs/links.txt` e `linkvideo.txt`)  
 **Regra de conformidade:** Zero nomes tecnicos restritos de fabricantes/modelos/sistemas proprietarios, zero credenciais/senhas e zero dados pessoais na fala ou nas telas gravadas.
 
 ---
@@ -14,17 +15,15 @@
 - **Tela sugerida:** Slides 1 e 2 da apresentacao (`EC_Sprint_2_...pptx`).
 - **Fala:**
   > "Ola! Sou Joao Pedro Campello, do grupo Vertex Data, turma 1TSCOR, apresentando a entrega da Sprint 2 do projeto **TRILHA CBM** para o desafio Motiva / ViaQuatro na Linha 4-Amarela.
-  > Na Sprint 1, desenhamos a arquitetura e o modelo relacional 3FN para evoluir a manutencao de Maquinas de Chave (AMV) do modelo baseado em calendario para a **Manutencao Baseada na Condicao (CBM)**.
+  > Na Sprint 1, desenhamos a arquitetura e o modelo relacional 3NF para evoluir a manutencao de Maquinas de Chave (AMV) do modelo baseado em calendario para a **Manutencao Baseada na Condicao (CBM)**.
   > Na Sprint 2, tiramos a arquitetura do papel sobre **17,53 gigabytes** de telemetria real — mais de **277,1 milhoes de leituras** de corrente eletrica das maquinas `MCH_4123` e `MCH_4124` — mantendo total coerencia tecnica, transparencia metodologica e conformidade corporativa."
 
 ### Parte 2 — Auditoria dos Dados Reais e Pipeline ETL DuckDB -> Parquet (`0:40 – 1:35` | 55 s)
 - **Tela sugerida:** Slides 3 e 4 (`01_cobertura_temporal_taxa_amostragem.png`) + terminal rodando `etl/pipeline_etl.py` ou `docs/auditoria_bloco1.md`.
 - **Fala:**
-  > "Antes de modelar, auditamos 100% dos dados com um pipeline paralelo out-of-core em **DuckDB + Python**. Essa auditoria revelou quatro pontos criticos que quebrariam qualquer modelo ingenuo:
-  > Primeiro, o dominio validado pela sinalizacao: **`PA` e Ponta de Agulha** e **`JM` e Jacare Movel**, um segundo motor mais pesado do AMV — travamento ou embreagem podem ocorrer nos dois.
-  > Segundo, **9,99% dos timestamps** vinham sem zero a esquerda nos milissegundos — por exemplo, `,16` significando `016 ms`, e nao `160 ms`. Aplicando **`LPAD(ms, 3, '0')`**, zeramos completamente as inversoes cronologicas e confirmamos **zero duplicatas**.
-  > Terceiro, descartamos de forma auditada a ultima linha truncada de `MCH_4123`, removemos a coluna `PA Timestamp` 100% redundante e preservamos os **76 registros `Bad: null`**.
-  > Quarto, a taxa de amostragem varia entre ~125 Hz, 10 Hz e ~52 Hz, com grandes gaps antes de maio. Por isso, comprimimos os 17,53 GB para apenas **50,75 MB em Parquet ZSTD** — reducao de **329 vezes** — e priorizamos a janela continua de **01/05/2026 a 04/09/2026**."
+  > "Antes de modelar, consolidamos o glossario tecnico com a sinalizacao: **AMV** e o Aparelho de Mudanca de Via; **`MCH_4123` e `MCH_4124`** sao as duas Maquinas de Chave monitoradas como par conjugado; **`PA` e Ponta de Agulha** e **`JM` e Jacare Movel**, um segundo motor mais pesado do AMV — travamento ou embreagem podem ocorrer nos dois.
+  > Auditamos 100% dos 17,53 GB com pipeline paralelo out-of-core em **DuckDB + Python**: **9,99% dos timestamps** vinham sem zero a esquerda nos milissegundos — corrigidos com **`LPAD(ms, 3, '0')`**, zerando inversoes cronologicas e duplicatas. Descartamos a linha final truncada de `MCH_4123`, removemos `PA Timestamp` redundante e preservamos os **76 registros `Bad: null`**, comprimindo tudo em **329x** para **50,75 MB em Parquet ZSTD**.
+  > Como a taxa de amostragem varia entre ~125 Hz, 10 Hz e ~52 Hz (distorcao de ate 12x se usassemos contagem de linhas) e ha gaps de ate 35 dias antes de maio, calculamos tudo com **`dt` real** e priorizamos a janela continua de **01/05/2026 a 04/09/2026**."
 
 ### Parte 3 — Features Fisicas com `dt` Real, Curvas PA/JM e Par Conjugado (`1:35 – 2:25` | 50 s)
 - **Tela sugerida:** Slides 5 e 6 (`02_assinatura_fisica_pa_jm_curvas.png` e `03_acoplamento_pa_jm_e_pareamento_4123_4124.png`).
@@ -50,14 +49,20 @@
 ### Parte 6 — DDL Atualizado, Etica/LGPD, Sanitizacao e Encerramento (`4:15 – 4:45` | 30 s)
 - **Tela sugerida:** Slides 10, 12, 13 e 14 (DDL atualizado, arquitetura implementada vs futura e resultado `sanitize_check.py = 0 achados`).
 - **Fala:**
-  > "Tambem evoluimos o **DDL relacional 3FN** da Sprint 1 para incorporar episodios PA/JM, auditoria de ETL e drift diario, validado com consultas executadas em DuckDB e testes unitarios em `pytest`.
-  > Todo o repositorio, SQL, graficos e apresentacao passam pelo nosso auditor automatizado **`sanitize_check.py`** — com **zero achados** de termos tecnicos restritos, credenciais ou dados pessoais, seguindo LGPD e uso responsavel de IA como apoio humano.
-  > Na Sprint 3, com o historico real de Ordens de Servico e variaveis climaticas, calibraremos o modelo supervisionado em producao. Obrigado!"
+  > "Tambem evoluimos o **DDL relacional 3NF** da Sprint 1 para incorporar episodios PA/JM, auditoria de ETL e drift diario, validado com consultas em DuckDB e testes unitarios em `pytest`, diferenciando claramente a arquitetura ja implementada na Sprint 2 da evolucao futura da Sprint 3 (OS reais, sensores extras, clima e Co-Piloto RAG).
+  > Todo o repositorio, SQL, graficos, legendas e slides passam pelo auditor **`sanitize_check.py`** — com **zero achados** de termos tecnicos restritos, credenciais ou dados pessoais, seguindo LGPD e uso responsavel de IA como apoio humano.
+  > Todo o codigo e documentacao estao publicados no GitHub em **`https://github.com/joaopedrojpb-ops/trilha-cbm-sprint2`**. Obrigado!"
+
+### Guia Rapido de Pronuncia (TTS / Gravacao)
+- **Campello** → *Cam-pê-lo* | **ViaQuatro** → *Via Quatro* | **DuckDB** → *Dâque Dê Bê*
+- **Bad: null / bad rows** → *registros béd nûl (linhas inválidas/nulas)* | **baseline** → *linha de base (beis-láine)*
+- **Isolation Forest** → *Aizolêichon Fórest* | **ROC-AUC** → *Róque A U C* | **SHAP** → *Chép* | **3NF** → *três N F* | **Streamlit** → *Strim-lít*
+- **URL GitHub** → *github ponto com / joão pedro jota pê bê hífen ópis / trilha hífen cê bê ême hífen sprint dois* (`https://github.com/joaopedrojpb-ops/trilha-cbm-sprint2`)
 
 ---
 
-## Checklist Rapido Antes de Gravar
-- [ ] Fechar abas pessoais/notificacoes do navegador e conferir que nenhum caminho pessoal ou dado sensivel aparece na tela.
-- [ ] Conferir se o banner `SIMULADO_REGRA_FISICA` esta visivel nas telas do MVP durante a demonstracao.
-- [ ] Validar duracao final abaixo de **5:00** e subir no YouTube como **Nao Listado**.
-- [ ] Atualizar `docs/links.txt` com a URL final do YouTube antes do envio no FIAP ON.
+## Checklist de Publicacao do Video
+- [x] Sem caminhos pessoais, termos restritos ou dados sensiveis na tela (`sanitize_check.py = 0 achados`).
+- [x] Banner `SIMULADO_REGRA_FISICA` visivel nas telas do MVP e projecao economica.
+- [x] Duracao final validada abaixo de **5:00** (`04:47.58`) e publicado no YouTube como **Nao Listado**: https://youtu.be/kvcWn8qH73w.
+- [x] URL oficial atualizada em `docs/links.txt`, `linkvideo.txt`, `README.md` e PPTX.
