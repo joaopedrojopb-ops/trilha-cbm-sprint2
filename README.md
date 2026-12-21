@@ -4,7 +4,7 @@
 **Grupo:** Vertex Data | **Turma:** 1TSCOR | **Aluno:** Joao Pedro Barbosa Virgilino Campello (RM 574404)  
 **Desafio:** FIAP / Motiva — ViaQuatro (Linha 4-Amarela) | **Entrega:** Sprint 2  
 **Repositorio Oficial (GitHub):** https://github.com/joaopedrojpb-ops/trilha-cbm-sprint2  
-**Video Pitch (YouTube Nao Listado):** https://youtu.be/kvcWn8qH73w
+**Video Pitch (YouTube Publico):** https://youtu.be/kvcWn8qH73w
 
 ---
 
